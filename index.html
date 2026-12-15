@@ -2,139 +2,271 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Galeri Game Lomba</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0a0f24">
+<title>Arena Game Lomba</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --merah: #d7263d;
-    --navy: #14213d;
-    --kuning: #ffc93c;
-    --bg: #f3f5f9;
-    --card: #ffffff;
-    --teks: #14213d;
-    --teks-lembut: #5a6478;
-    --lebar-kartu: 300px;
-    --jarak: 24px;
+    --malam: #0a0f24;
+    --malam-2: #141a36;
+    --garis: rgba(232, 196, 106, .28);
+    --emas: #e8c46a;
+    --merah: #e63950;
+    --putih: #f6f4ef;
+    --redup: #98a1bd;
+    --lebar-kartu: 340px;
+    --jarak: 28px;
   }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg: #0e1526; --card: #17213a; --teks: #f3f5f9; --teks-lembut: #a5afc4; }
-  }
-  * { box-sizing: border-box; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { background: var(--malam); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   body {
-    margin: 0; background: var(--bg); color: var(--teks);
-    font-family: "Nunito", system-ui, sans-serif; line-height: 1.5;
-  }
-  .bunting {
-    height: 34px;
+    margin: 0; min-height: 100vh; min-height: 100svh; color: var(--putih);
+    font-family: "Figtree", system-ui, sans-serif; line-height: 1.55;
     background:
-      conic-gradient(from 150deg at 50% 0, var(--merah) 60deg, transparent 0) 0 0 / 56px 34px,
-      var(--navy);
-    background-color: transparent;
-    -webkit-mask: linear-gradient(#000, #000);
+      radial-gradient(900px 500px at 85% -10%, rgba(230, 57, 80, .28), transparent 60%),
+      radial-gradient(700px 500px at -10% 110%, rgba(232, 196, 106, .14), transparent 60%),
+      linear-gradient(180deg, var(--malam), #0d1230 60%, #120d26);
+    overflow-x: hidden;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
   }
-  header { text-align: center; padding: 28px 20px 8px; }
+
+  /* Vortex latar */
+  #vortex { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+  .bendera, .hero, .marquee, footer { position: relative; z-index: 1; }
+
+  /* Garis merah-putih di puncak halaman */
+  .bendera { height: 6px; background: linear-gradient(var(--merah) 50%, var(--putih) 50%); margin-top: env(safe-area-inset-top, 0px); }
+
+  /* Hero */
+  .hero {
+    max-width: 1180px; margin: 0 auto; padding: 72px 28px 24px;
+    display: grid; grid-template-columns: 1fr auto; gap: 24px 48px; align-items: end;
+  }
   h1 {
-    font-family: "Lilita One", "Nunito", sans-serif; font-weight: 400;
-    font-size: clamp(2.2rem, 7vw, 3.8rem); margin: 0; letter-spacing: .5px;
-    color: var(--merah); text-shadow: 3px 3px 0 var(--kuning);
+    margin: 0; font-family: "Big Shoulders Display", "Arial Narrow", sans-serif;
+    font-weight: 900; line-height: .86; letter-spacing: -.01em;
+    font-size: clamp(3rem, 12vw, 8.6rem);
+    filter: drop-shadow(0 0 22px rgba(232, 196, 106, .22));
   }
-  header p { margin: 8px 0 0; color: var(--teks-lembut); }
+  h1 .kilau, h1 .garis-luar {
+    display: block; color: transparent;
+    background-size: 250% 100%; background-repeat: no-repeat;
+    -webkit-background-clip: text; background-clip: text;
+    animation: kilau 5s ease-in-out infinite;
+  }
+  h1 .kilau {
+    background-image: linear-gradient(105deg,
+      var(--putih) 0 40%, #fff3c4 46%, #ffd45e 50%, #fff3c4 54%, var(--putih) 60% 100%);
+  }
+  h1 .garis-luar {
+    -webkit-text-stroke: 2px var(--emas);
+    background-image: linear-gradient(105deg,
+      rgba(232, 196, 106, 0) 0 40%, rgba(255, 226, 140, .95) 50%, rgba(232, 196, 106, 0) 60% 100%);
+    animation-delay: .35s;
+  }
+  @keyframes kilau {
+    0%   { background-position: 100% 0; }
+    55%  { background-position: 0% 0; }
+    100% { background-position: 0% 0; }
+  }
+  .hero p { margin: 22px 0 0; max-width: 46ch; color: var(--redup); font-size: 1.05rem; }
+  .hanya-sentuh { display: none; }
+  .jumlah {
+    text-align: right; font-family: "Big Shoulders Display", sans-serif; font-weight: 800;
+    color: var(--emas); line-height: 1;
+  }
+  .jumlah b { display: block; font-size: clamp(3rem, 8vw, 5.5rem); font-weight: 900; }
+  .jumlah span { color: var(--redup); font-family: "Figtree", sans-serif; font-weight: 500; font-size: .95rem; }
 
   /* Slide otomatis */
   .marquee {
-    overflow: hidden;
-    padding: 28px 0 36px;
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
-            mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+    margin-top: 36px; padding: 26px 0 48px; overflow: hidden;
+    border-block: 1px solid var(--garis);
+    background: linear-gradient(180deg, rgba(255,255,255,.025), rgba(255,255,255,0));
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+            mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
   }
   .track {
     display: flex; width: max-content;
-    animation: geser var(--durasi, 30s) linear infinite;
+    animation: geser var(--durasi, 36s) linear infinite;
   }
   .marquee:hover .track,
-  .marquee:focus-within .track { animation-play-state: paused; }
-  @keyframes geser {
-    from { transform: translateX(0); }
-    to   { transform: translateX(-50%); }
-  }
+  .marquee:focus-within .track,
+  .marquee:active .track { animation-play-state: paused; }
+  @keyframes geser { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
+  /* Kartu */
   .card {
-    display: block; flex: none; width: var(--lebar-kartu); margin-right: var(--jarak);
-    text-decoration: none; color: inherit;
-    background: var(--card); border-radius: 14px; overflow: hidden;
-    border: 2px solid var(--navy);
-    box-shadow: 5px 5px 0 var(--navy);
-    transition: transform .15s, box-shadow .15s;
+    flex: none; width: var(--lebar-kartu); margin-right: var(--jarak);
+    display: block; color: inherit; text-decoration: none;
+    background: linear-gradient(180deg, var(--malam-2), #0f1530);
+    border: 1px solid var(--garis); border-radius: 20px; padding: 12px;
+    transition: transform .25s ease, border-color .25s, box-shadow .25s;
   }
-  .card:hover, .card:focus-visible {
-    transform: translate(-2px, -2px); box-shadow: 8px 8px 0 var(--merah);
-    outline: none;
+  .card:focus-visible { outline: 3px solid var(--emas); outline-offset: 4px; }
+  @media (hover: hover) {
+    .card:hover {
+      transform: translateY(-10px);
+      border-color: var(--emas);
+      box-shadow: 0 24px 50px -18px rgba(230, 57, 80, .55), 0 0 0 1px var(--emas);
+    }
+    .card:hover .main { background: var(--merah); border-color: var(--merah); }
   }
-  .card:focus-visible { outline: 3px solid var(--kuning); outline-offset: 3px; }
+  .card:focus-visible { transform: translateY(-10px); border-color: var(--emas); }
+  .card:focus-visible .main { background: var(--merah); border-color: var(--merah); }
+
+  /* Cover tampil utuh; sisa ruang diisi versi buram dari gambar yang sama */
   .cover {
-    aspect-ratio: 16 / 10; background: var(--navy);
-    position: relative; overflow: hidden;
+    position: relative; aspect-ratio: 16 / 10; overflow: hidden;
+    border-radius: 12px; background: #070b1c;
   }
-  .cover img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .cover img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .cover .latar { object-fit: cover; filter: blur(18px) brightness(.55) saturate(1.2); transform: scale(1.2); }
+  .cover .utama { object-fit: contain; }
   .cover .fallback {
     position: absolute; inset: 0; display: none; align-items: center; justify-content: center;
-    padding: 16px; text-align: center; color: #fff; background: var(--merah);
-    font-family: "Lilita One", sans-serif; font-size: 1.6rem;
+    padding: 18px; text-align: center; color: var(--putih);
+    background: linear-gradient(135deg, var(--merah), #7a1330);
+    font-family: "Big Shoulders Display", sans-serif; font-weight: 900; font-size: 2.2rem; line-height: 1;
   }
   .cover.kosong .fallback { display: flex; }
   .cover.kosong img { display: none; }
-  .info { padding: 14px 16px 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-  .info h2 { margin: 0; font-family: "Lilita One", sans-serif; font-weight: 400; font-size: 1.25rem; }
-  .main {
-    flex: none; background: var(--kuning); color: var(--navy);
-    font-weight: 700; font-size: .9rem; padding: 6px 14px; border-radius: 999px;
-    border: 2px solid var(--navy);
-  }
-  footer { text-align: center; color: var(--teks-lembut); font-size: .85rem; padding-bottom: 32px; }
 
-  /* Tanpa animasi: galeri bisa digeser manual */
+  .info { padding: 16px 6px 6px; }
+  .tag { color: var(--emas); font-size: .85rem; font-weight: 500; }
+  .info h2 {
+    margin: 2px 0 14px; font-family: "Big Shoulders Display", sans-serif;
+    font-weight: 800; font-size: 1.85rem; line-height: 1; letter-spacing: .01em;
+  }
+  .main {
+    display: flex; justify-content: center; align-items: center;
+    min-height: 48px; padding: 12px 16px; border-radius: 12px; font-weight: 700; font-size: .95rem;
+    color: var(--putih); background: transparent; border: 1px solid var(--garis);
+    transition: background .2s, color .2s, border-color .2s;
+  }
+
+  footer {
+    max-width: 1180px; margin: 0 auto; padding: 26px 28px 44px;
+    color: var(--redup); font-size: .9rem;
+  }
+
+  /* ===== Layar kecil / layar sentuh: kartu bisa digeser dengan jari ===== */
+  @media (max-width: 720px), (hover: none) and (pointer: coarse) {
+    :root { --lebar-kartu: min(78vw, 320px); --jarak: 16px; }
+    .hanya-desktop { display: none; }
+    .hanya-sentuh { display: inline; }
+
+    .hero {
+      grid-template-columns: 1fr; gap: 18px; padding: 40px 20px 8px;
+      padding-left: max(20px, env(safe-area-inset-left));
+      padding-right: max(20px, env(safe-area-inset-right));
+    }
+    h1 .garis-luar { -webkit-text-stroke-width: 1.5px; }
+    .hero p { margin-top: 16px; font-size: 1rem; }
+    .jumlah { text-align: left; display: flex; align-items: baseline; gap: 10px; }
+    .jumlah b { display: inline; font-size: 2.6rem; }
+
+    .marquee {
+      margin-top: 20px; padding: 20px 0 28px;
+      overflow-x: auto; overflow-y: hidden;
+      -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain;
+      scrollbar-width: none;
+      -webkit-mask-image: none; mask-image: none;
+    }
+    .marquee::-webkit-scrollbar { display: none; }
+    .track { animation: none; padding-inline: 20px; }
+    .card { padding: 10px; border-radius: 18px; }
+    .card:active { transform: scale(.98); border-color: var(--emas); }
+    .card:active .main { background: var(--merah); border-color: var(--merah); }
+    .info h2 { font-size: 1.7rem; }
+
+    footer {
+      padding: 18px 20px 32px;
+      padding-left: max(20px, env(safe-area-inset-left));
+      padding-right: max(20px, env(safe-area-inset-right));
+    }
+  }
+  @media (max-width: 360px) {
+    :root { --lebar-kartu: 82vw; }
+    h1 { font-size: 2.7rem; }
+  }
   @media (prefers-reduced-motion: reduce) {
     .marquee { overflow-x: auto; }
     .track { animation: none; }
-    .card { transition: none; }
+    .card[aria-hidden="true"] { display: none; }
+    .card, .main { transition: none; }
+    h1 .kilau, h1 .garis-luar { animation: none; background-position: 50% 0; }
   }
 </style>
 </head>
 <body>
 
-<div class="bunting" aria-hidden="true"></div>
+<canvas id="vortex" aria-hidden="true"></canvas>
+<div class="bendera" aria-hidden="true"></div>
 
-<header>
-  <h1>Galeri Game Lomba</h1>
-  <p>Arahkan kursor ke gambar untuk berhenti, lalu klik untuk bermain.</p>
-</header>
+<section class="hero">
+  <div>
+    <h1><span class="kilau">Siapa</span><span class="garis-luar">paling jago?</span></h1>
+    <p>
+      <span class="hanya-desktop">Kumpulan permainan lomba rakyat dalam versi digital. Arahkan kursor ke kartu untuk menahannya, lalu klik untuk mulai bermain.</span>
+      <span class="hanya-sentuh">Kumpulan permainan lomba rakyat dalam versi digital. Kartu bergeser otomatis. Sentuh atau geser untuk mengatur sendiri, lalu ketuk untuk mulai bermain.</span>
+    </p>
+  </div>
+  <div class="jumlah"><b id="jumlah">0</b><span>tantangan menunggu</span></div>
+</section>
 
 <div class="marquee">
   <div class="track" id="track"></div>
 </div>
 
-<footer>Klik gambar untuk membuka game.</footer>
+<footer>Game dibuka di tab baru.</footer>
 
 <script>
   /*
     CARA MENAMBAH GAME:
-    Tambahkan satu baris { judul, url, cover } di daftar bawah.
-    - cover (opsional): nama file gambar di repo ini.
-      Jika file tidak ada, halaman otomatis memakai tangkapan layar game tersebut.
-      Jika itu juga gagal, tampil kotak merah berisi judul game.
-    - Kecepatan geser: ubah DETIK_PER_KARTU (makin besar = makin pelan).
+    Tambahkan satu baris { judul, tag, url, cover } di daftar bawah.
+    - tag   : jenis permainan (boleh dikosongkan atau diubah).
+    - cover : nama file gambar di repo ini. Jika tidak ada, halaman memakai
+              tangkapan layar game; jika itu gagal, tampil kotak merah berisi judul.
+    - Kecepatan geser (desktop): ubah DETIK_PER_KARTU (makin besar = makin pelan).
+    - Di HP/layar sentuh, kartu juga bergeser otomatis dengan kecepatan yang sama;
+      sentuh atau geser untuk menahannya, dan ia lanjut sendiri sekitar 2 detik setelah dilepas.
   */
-  const DETIK_PER_KARTU = 5;
+  const DETIK_PER_KARTU = 6;
 
   const games = [
-    { judul: "Operasi Garuda",  url: "https://castp6980-eng.github.io/game-shooter/",                 cover: "operasi-garuda.jpeg" },
-    { judul: "Balap Kelereng",  url: "https://jurnalistiknerizi-cpu.github.io/Balap-estafetkelereng/", cover: "balap-kelereng.jpeg" },
-    { judul: "Si Ulat Buku",    url: "https://rahesta2610-sys.github.io/Kutubuku2/",                   cover: "si-ulat-buku.jpeg" },
-    { judul: "Balap Bakiak",    url: "https://jurnalistiknerizi-cpu.github.io/Balap-bakiak/",          cover: "balap-bakiak.jpeg" },
-    { judul: "Lari Estafet",    url: "https://jurnalistiknerizi-cpu.github.io/Lari-estafet/",          cover: "lari-estafet.jpeg" },
-    { judul: "Cerdas Cermat",   url: "https://castp6980-eng.github.io/batel-cerdas-cermat/",           cover: "cerdas-cermat.jpeg" }
+    { judul: "Quis ExamDigital", tag: "Kuis", url: "https://hediyuliadispd87-creator.github.io/cerdas_cermatfirebased/", cover: "quis-examdigital.jpeg" },
+    { judul: "Operasi Garuda", tag: "Aksi",       url: "https://castp6980-eng.github.io/game-shooter/",                  cover: "operasi-garuda.jpeg" },
+    { judul: "Balap Kelereng", tag: "Balapan",    url: "https://jurnalistiknerizi-cpu.github.io/Balap-estafetkelereng/", cover: "balap-kelereng.jpeg" },
+    { judul: "Si Ulat Buku",   tag: "Petualangan",url: "https://rahesta2610-sys.github.io/Kutubuku2/",                   cover: "si-ulat-buku.jpeg" },
+    { judul: "Balap Bakiak",   tag: "Balapan",    url: "https://jurnalistiknerizi-cpu.github.io/Balap-bakiak/",          cover: "balap-bakiak.jpeg" },
+    { judul: "Lari Estafet",   tag: "Lari",       url: "https://jurnalistiknerizi-cpu.github.io/Lari-estafet/",          cover: "lari-estafet.jpeg" },
+    { judul: "Cerdas Cermat",  tag: "Kuis",       url: "https://castp6980-eng.github.io/batel-cerdas-cermat/",           cover: "cerdas-cermat.jpeg" },
+    { judul: "Game Youtube",               tag: "Hiburan",     url: "https://castp6980-eng.github.io/GAME-YOUTUBE/",                  cover: "game-youtube.jpeg" },
+    { judul: "Gebug Bantal",               tag: "Aksi",        url: "https://rahestadev3-svg.github.io/gebugbantal/",                 cover: "gebug-bantal.jpeg" },
+    { judul: "Lompat Karung Championship", tag: "Balapan",     url: "https://rahesta2610-sys.github.io/Balapkarung/",                 cover: "lompat-karung.jpeg" },
+    { judul: "Cari Ilmu di Rumah Hantu",   tag: "Petualangan", url: "https://rahesta2610-sys.github.io/Rumahhantu/",                  cover: "rumah-hantu.jpeg" },
+    { judul: "Cari Harta Karun",           tag: "Petualangan", url: "https://rahestadev2.github.io/carihartakarun/",                  cover: "cari-harta-karun.jpeg" },
+    { judul: "Sang Milyuner",              tag: "Kuis",        url: "https://rahesta2610-sys.github.io/Milyunerindonesia/",           cover: "sang-milyuner.jpeg" },
+    { judul: "Mancing Mania",              tag: "Ketangkasan", url: "https://castp6980-eng.github.io/mancingmania/",                  cover: "mancing-mania.jpeg" },
+    { judul: "Panjat Pinang",              tag: "Aksi",        url: "https://rahesta2610-sys.github.io/Panjatpinang2/",               cover: "panjat-pinang.jpeg" },
+    { judul: "Tarik Tambang",              tag: "Aksi",        url: "https://castp6980-eng.github.io/tarik_tambang/",                 cover: "tarik-tambang.jpeg" },
+    { judul: "Kapal Selam",                tag: "Petualangan", url: "https://rahesta2610-sys.github.io/kapalselam/",                  cover: "kapal-selam.jpeg" },
+    { judul: "Awas Telur Jatuh",           tag: "Ketangkasan", url: "https://cpod19566-jpg.github.io/gametelur/",                     cover: "awas-telur-jatuh.jpeg" },
+    { judul: "Bomberman",                  tag: "Aksi",        url: "https://rahesta2610-sys.github.io/Bomberman/",                   cover: "bomberman.jpeg" },
+    { judul: "Quis Inggris",               tag: "Kuis",        url: "https://hediyuliadispd87-creator.github.io/quisinggris2/",       cover: "quis-inggris.jpeg" },
+    { judul: "Knowledge Warrior",          tag: "Petualangan", url: "https://hediyuliadispd87-creator.github.io/sang_petualang/",     cover: "knowledge-warrior.jpeg" },
+    { judul: "Labirin",                    tag: "Teka-teki",   url: "https://rahesta2610-sys.github.io/LABIRIN_WOW/",                 cover: "labirin.jpeg" },
+    { judul: "Ruang Murid",                tag: "Belajar",     url: "https://rumah.pendidikan.go.id/ruang/murid",                     cover: "ruang-murid.jpeg" },
+    { judul: "Edu Racing",                 tag: "Balapan",     url: "https://castp6980-eng.github.io/MOBIL_BALAPNERIZI/",             cover: "edu-racing.jpeg" },
+    { judul: "Pesawat Tempur",             tag: "Aksi",        url: "https://rahesta2610-sys.github.io/PESAWAT_TEMPUR/",              cover: "pesawat-tempur.jpeg" },
+    { judul: "Game Kamera",                tag: "Kuis",        url: "https://castp6980-eng.github.io/kuis_kamera/",                   cover: "game-kamera.jpeg" },
+    { judul: "Family100",                  tag: "Kuis",        url: "https://castp6980-eng.github.io/family100gamenya/",              cover: "family100.jpeg" },
+    { judul: "Jet Ilmu Nusantara",         tag: "Petualangan", url: "https://rahesta2610-sys.github.io/Pesawatterbang/",              cover: "jet-ilmu-nusantara.jpeg" }
   ];
 
   const track = document.getElementById("track");
@@ -142,50 +274,196 @@
   function buatKartu(g, salinan) {
     const a = document.createElement("a");
     a.className = "card";
-    a.href = g.url;
-    a.target = "_blank";
-    a.rel = "noopener";
+    a.href = g.url; a.target = "_blank"; a.rel = "noopener";
     a.setAttribute("aria-label", "Mainkan " + g.judul);
     if (salinan) { a.setAttribute("aria-hidden", "true"); a.tabIndex = -1; }
 
     const cover = document.createElement("div");
     cover.className = "cover";
 
-    const img = document.createElement("img");
-    img.alt = salinan ? "" : "Cover game " + g.judul;
-    img.draggable = false;
-
     const sumber = [];
     if (g.cover) sumber.push(g.cover);
     sumber.push("https://image.thum.io/get/width/640/crop/400/" + g.url);
 
+    const latar = document.createElement("img");
+    latar.className = "latar"; latar.alt = ""; latar.draggable = false; latar.decoding = "async"; latar.loading = "lazy";
+    const utama = document.createElement("img");
+    utama.className = "utama"; utama.draggable = false; utama.decoding = "async"; utama.loading = "lazy";
+    utama.alt = salinan ? "" : "Cover game " + g.judul;
+
     let i = 0;
-    img.onerror = () => {
+    utama.onerror = () => {
       i++;
-      if (i < sumber.length) img.src = sumber[i];
+      if (i < sumber.length) { utama.src = sumber[i]; latar.src = sumber[i]; }
       else cover.classList.add("kosong");
     };
-    img.src = sumber[0];
+    utama.src = sumber[0]; latar.src = sumber[0];
 
     const fb = document.createElement("div");
-    fb.className = "fallback";
-    fb.textContent = g.judul;
-    cover.append(img, fb);
+    fb.className = "fallback"; fb.textContent = g.judul;
+    cover.append(latar, utama, fb);
 
     const info = document.createElement("div");
     info.className = "info";
-    info.innerHTML = "<h2></h2><span class='main'>Main</span>";
+    info.innerHTML = "<div class='tag'></div><h2></h2><div class='main'>Mainkan sekarang</div>";
+    info.querySelector(".tag").textContent = g.tag || "";
     info.querySelector("h2").textContent = g.judul;
 
     a.append(cover, info);
     return a;
   }
 
-  // Dua set kartu agar putaran terlihat tanpa jeda
+  // Dua set kartu agar putaran desktop terlihat tanpa jeda (salinan disembunyikan di HP)
   games.forEach(g => track.append(buatKartu(g, false)));
   games.forEach(g => track.append(buatKartu(g, true)));
 
   track.style.setProperty("--durasi", (games.length * DETIK_PER_KARTU) + "s");
+  document.getElementById("jumlah").textContent = games.length;
+
+  // Geser otomatis di HP/layar sentuh: berhenti saat disentuh/digeser, lanjut sendiri setelah dilepas
+  (function () {
+    const mq = matchMedia("(max-width: 720px), (hover: none) and (pointer: coarse)");
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const box = document.querySelector(".marquee");
+    let pos = 0, jeda = false, menyentuh = false, timer = null, awal = false, t0 = performance.now();
+
+    const setengah = () => track.children[games.length].offsetLeft - track.children[0].offsetLeft;
+    function tahan() { jeda = true; clearTimeout(timer); }
+    function lanjut() {
+      clearTimeout(timer);
+      timer = setTimeout(() => { if (!menyentuh) { pos = box.scrollLeft; jeda = false; } }, 1800);
+    }
+    const sentuhMulai = () => { menyentuh = true; tahan(); };
+    const sentuhSelesai = () => { menyentuh = false; lanjut(); };
+    box.addEventListener("touchstart", sentuhMulai, { passive: true });
+    box.addEventListener("touchend", sentuhSelesai, { passive: true });
+    box.addEventListener("touchcancel", sentuhSelesai, { passive: true });
+    box.addEventListener("wheel", () => { tahan(); lanjut(); }, { passive: true });
+    box.addEventListener("scroll", () => { if (jeda) lanjut(); }, { passive: true });
+    box.addEventListener("focusin", tahan);
+    box.addEventListener("focusout", lanjut);
+    box.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") tahan(); });
+    box.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") lanjut(); });
+
+    function loop(t) {
+      const dt = Math.min(t - t0, 50) / 1000; t0 = t;
+      if (mq.matches) {
+        const h = setengah();
+        if (h > 0) {
+          if (!awal) { pos = h * 0.5; box.scrollLeft = pos; awal = true; }
+          if (!jeda) {
+            pos += h / (games.length * DETIK_PER_KARTU) * dt;
+            if (pos >= h * 1.5) pos -= h;
+            if (pos < h * 0.5) pos += h;
+            box.scrollLeft = pos;
+          }
+        }
+      } else if (awal) { box.scrollLeft = 0; awal = false; }
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+  })();
+</script>
+
+<script>
+  /* Animasi vortex: partikel berputar spiral menuju pusat, pusatnya mengikuti kursor dengan lembut */
+  (function () {
+    const cv = document.getElementById("vortex");
+    const ctx = cv.getContext("2d");
+    const kurangGerak = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const LENGAN = 3, PUNTIR = 5.2, SKALA_Y = 0.74;
+    let W = 0, H = 0, DPR, R, bx, by, cx = null, cy = null, mx = null, my = null, rot = 0, ps = [];
+
+    function ukur() {
+      W = innerWidth; H = innerHeight;
+      const kecil = W <= 720;
+      DPR = Math.min(window.devicePixelRatio || 1, kecil ? 1.5 : 2); // hemat baterai di HP
+      cv.width = W * DPR; cv.height = H * DPR;
+      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      R = Math.max(W, H) * 1.1;
+      bx = W * (kecil ? 0.5 : 0.58);
+      by = H * 0.44;
+      if (cx === null) { cx = bx; cy = by; }
+      const n = kecil ? 300 : 760;
+      while (ps.length < n) ps.push(lahir({}, true));
+      ps.length = n;
+    }
+
+    function lahir(p, awal) {
+      p.r = awal ? Math.random() : 0.9 + Math.random() * 0.1;
+      p.a0 = Math.floor(Math.random() * LENGAN) * (Math.PI * 2 / LENGAN) + (Math.random() - 0.5) * 0.55;
+      p.v = 0.7 + Math.random() * 0.9;
+      p.t = 0.6 + Math.random() * 1.1;
+      p.px = null;
+      return p;
+    }
+
+    function warna(r, a) {
+      if (r > 0.55) return "rgba(232,196,106," + a + ")";
+      if (r > 0.2)  return "rgba(230,57,80," + a + ")";
+      return "rgba(255,240,230," + a + ")";
+    }
+
+    function langkah(dt, bersih) {
+      if (bersih) ctx.clearRect(0, 0, W, H);
+      ctx.globalCompositeOperation = "lighter";
+
+      const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, R * 0.15);
+      g.addColorStop(0, "rgba(230,57,80,.30)");
+      g.addColorStop(1, "rgba(230,57,80,0)");
+      ctx.fillStyle = g;
+      ctx.fillRect(cx - R, cy - R, R * 2, R * 2);
+
+      rot += 0.0042 * dt;
+      ctx.lineCap = "round";
+      for (const p of ps) {
+        p.r -= 0.0009 * p.v * dt;
+        if (p.r < 0.025) { lahir(p, false); }
+        const a = p.a0 + p.r * PUNTIR + rot;
+        const x = cx + Math.cos(a) * p.r * R;
+        const y = cy + Math.sin(a) * p.r * R * SKALA_Y;
+        if (p.px !== null) {
+          ctx.strokeStyle = warna(p.r, (0.12 + 0.6 * (1 - p.r)).toFixed(2));
+          ctx.lineWidth = p.t * (0.6 + 0.9 * (1 - p.r));
+          ctx.beginPath(); ctx.moveTo(p.px, p.py); ctx.lineTo(x, y); ctx.stroke();
+        }
+        p.px = x; p.py = y;
+      }
+      ctx.globalCompositeOperation = "source-over";
+    }
+
+    ukur();
+    // Abaikan perubahan tinggi kecil (bar alamat HP muncul/hilang) agar tidak berkedip
+    addEventListener("resize", () => {
+      if (innerWidth !== W || Math.abs(innerHeight - H) > 150) ukur();
+    });
+    // Hanya mouse yang menggerakkan pusat vortex; sentuhan diabaikan agar geser kartu tetap mulus
+    addEventListener("pointermove", e => {
+      if (e.pointerType === "mouse") { mx = e.clientX; my = e.clientY; }
+    });
+
+    if (kurangGerak) {
+      for (let i = 0; i < 40; i++) langkah(2, false); // satu gambar diam
+      return;
+    }
+
+    let t0 = performance.now();
+    let aktif = true;
+    document.addEventListener("visibilitychange", () => {
+      aktif = !document.hidden;
+      if (aktif) { t0 = performance.now(); requestAnimationFrame(loop); }
+    });
+    function loop(t) {
+      if (!aktif) return;
+      const dt = Math.min(t - t0, 50) / 16.67; t0 = t;
+      const tx = mx === null ? bx : bx + (mx - bx) * 0.12;
+      const ty = my === null ? by : by + (my - by) * 0.12;
+      cx += (tx - cx) * 0.04; cy += (ty - cy) * 0.04;
+      langkah(dt, true);
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+  })();
 </script>
 </body>
 </html>
