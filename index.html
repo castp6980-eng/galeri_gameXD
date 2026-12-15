@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Galeri Game Lomba</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --merah: #d7263d;
+    --navy: #14213d;
+    --kuning: #ffc93c;
+    --bg: #f3f5f9;
+    --card: #ffffff;
+    --teks: #14213d;
+    --teks-lembut: #5a6478;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0e1526; --card: #17213a; --teks: #f3f5f9; --teks-lembut: #a5afc4; }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--teks);
+    font-family: "Nunito", system-ui, sans-serif; line-height: 1.5;
+  }
+  .bunting {
+    height: 34px;
+    background:
+      conic-gradient(from 150deg at 50% 0, var(--merah) 60deg, transparent 0) 0 0 / 56px 34px,
+      var(--navy);
+    background-color: transparent;
+    -webkit-mask: linear-gradient(#000, #000);
+  }
+  header { text-align: center; padding: 28px 20px 8px; }
+  h1 {
+    font-family: "Lilita One", "Nunito", sans-serif; font-weight: 400;
+    font-size: clamp(2.2rem, 7vw, 3.8rem); margin: 0; letter-spacing: .5px;
+    color: var(--merah); text-shadow: 3px 3px 0 var(--kuning);
+  }
+  header p { margin: 8px 0 0; color: var(--teks-lembut); }
+  main { max-width: 1080px; margin: 0 auto; padding: 24px 20px 56px; }
+  .grid {
+    display: grid; gap: 22px;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  }
+  .card {
+    display: block; text-decoration: none; color: inherit;
+    background: var(--card); border-radius: 14px; overflow: hidden;
+    border: 2px solid var(--navy);
+    box-shadow: 5px 5px 0 var(--navy);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .card:hover, .card:focus-visible {
+    transform: translate(-2px, -2px); box-shadow: 8px 8px 0 var(--merah);
+    outline: none;
+  }
+  .card:focus-visible { outline: 3px solid var(--kuning); outline-offset: 3px; }
+  .cover {
+    aspect-ratio: 16 / 10; background: var(--navy);
+    position: relative; overflow: hidden;
+  }
+  .cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .cover .fallback {
+    position: absolute; inset: 0; display: none; align-items: center; justify-content: center;
+    padding: 16px; text-align: center; color: #fff; background: var(--merah);
+    font-family: "Lilita One", sans-serif; font-size: 1.6rem;
+  }
+  .cover.kosong .fallback { display: flex; }
+  .cover.kosong img { display: none; }
+  .info { padding: 14px 16px 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .info h2 { margin: 0; font-family: "Lilita One", sans-serif; font-weight: 400; font-size: 1.25rem; }
+  .main {
+    flex: none; background: var(--kuning); color: var(--navy);
+    font-weight: 700; font-size: .9rem; padding: 6px 14px; border-radius: 999px;
+    border: 2px solid var(--navy);
+  }
+  footer { text-align: center; color: var(--teks-lembut); font-size: .85rem; padding-bottom: 32px; }
+  @media (prefers-reduced-motion: reduce) { .card { transition: none; } }
+</style>
+</head>
+<body>
+
+<div class="bunting" aria-hidden="true"></div>
+
+<header>
+  <h1>Galeri Game Lomba</h1>
+  <p>Pilih cover game, lalu klik untuk mulai bermain.</p>
+</header>
+
+<main>
+  <div class="grid" id="grid"></div>
+</main>
+
+<footer>Klik gambar untuk membuka game.</footer>
+
+<script>
+  /*
+    CARA MENAMBAH GAME:
+    Tambahkan satu baris { judul, url, cover } di daftar bawah.
+    - cover (opsional): nama file gambar di folder "covers/" pada repo ini.
+      Jika file tidak ada, halaman otomatis memakai tangkapan layar game tersebut.
+      Jika itu juga gagal, tampil kotak merah berisi judul game.
+  */
+  const games = [
+    { judul: "Operasi Garuda",  url: "https://castp6980-eng.github.io/game-shooter/",                 cover: "operasi-garuda.png" },
+    { judul: "Balap Kelereng",  url: "https://jurnalistiknerizi-cpu.github.io/Balap-estafetkelereng/", cover: "balap-kelereng.png" },
+    { judul: "Si Ulat Buku",    url: "https://rahesta2610-sys.github.io/Kutubuku2/",                   cover: "si-ulat-buku.png" },
+    { judul: "Balap Bakiak",    url: "https://jurnalistiknerizi-cpu.github.io/Balap-bakiak/",          cover: "balap-bakiak.png" },
+    { judul: "Lari Estafet",    url: "https://jurnalistiknerizi-cpu.github.io/Lari-estafet/",          cover: "lari-estafet.png" },
+    { judul: "Cerdas Cermat",   url: "https://castp6980-eng.github.io/batel-cerdas-cermat/",           cover: "cerdas-cermat.png" }
+  ];
+
+  const grid = document.getElementById("grid");
+
+  games.forEach(g => {
+    const a = document.createElement("a");
+    a.className = "card";
+    a.href = g.url;
+    a.target = "_blank";
+    a.rel = "noopener";
+    a.setAttribute("aria-label", "Mainkan " + g.judul);
+
+    const cover = document.createElement("div");
+    cover.className = "cover";
+
+    const img = document.createElement("img");
+    img.alt = "Cover game " + g.judul;
+    img.loading = "lazy";
+
+    const sumber = [];
+    if (g.cover) sumber.push("covers/" + g.cover);
+    sumber.push("https://image.thum.io/get/width/640/crop/400/" + g.url);
+
+    let i = 0;
+    img.onerror = () => {
+      i++;
+      if (i < sumber.length) img.src = sumber[i];
+      else cover.classList.add("kosong");
+    };
+    img.src = sumber[0];
+
+    const fb = document.createElement("div");
+    fb.className = "fallback";
+    fb.textContent = g.judul;
+
+    cover.append(img, fb);
+
+    const info = document.createElement("div");
+    info.className = "info";
+    info.innerHTML = "<h2></h2><span class='main'>Main</span>";
+    info.querySelector("h2").textContent = g.judul;
+
+    a.append(cover, info);
+    grid.append(a);
+  });
+</script>
+</body>
+</html>
