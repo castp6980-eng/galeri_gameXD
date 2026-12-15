@@ -103,7 +103,7 @@
       Jika itu juga gagal, tampil kotak merah berisi judul game.
   */
   const games = [
-    { judul: "Operasi Garuda",  url: "https://castp6980-eng.github.io/game-shooter/",                 cover: "operasi-garuda.png" },
+    { judul: "Operasi Garuda",  url: "https://castp6980-eng.github.io/game-shooter/",                 cover: "operasi-garuda.jpeg" },
     { judul: "Balap Kelereng",  url: "https://jurnalistiknerizi-cpu.github.io/Balap-estafetkelereng/", cover: "balap-kelereng.png" },
     { judul: "Si Ulat Buku",    url: "https://rahesta2610-sys.github.io/Kutubuku2/",                   cover: "si-ulat-buku.png" },
     { judul: "Balap Bakiak",    url: "https://jurnalistiknerizi-cpu.github.io/Balap-bakiak/",          cover: "balap-bakiak.png" },
@@ -129,7 +129,7 @@
     img.loading = "lazy";
 
     const sumber = [];
-    if (g.cover) sumber.push("covers/" + g.cover);
+    if (g.cover) sumber.push(g.cover);
     sumber.push("https://image.thum.io/get/width/640/crop/400/" + g.url);
 
     let i = 0;
