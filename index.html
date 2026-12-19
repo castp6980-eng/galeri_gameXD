@@ -154,6 +154,44 @@
     color: var(--redup); font-size: .9rem;
   }
 
+  /* Dropdown daftar game */
+  .hero { z-index: 5; }
+  .dd { position: relative; margin-top: 22px; display: inline-block; }
+  .dd-btn {
+    display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 12px 18px;
+    font: 700 .95rem "Figtree", system-ui, sans-serif; color: var(--putih); cursor: pointer;
+    background: var(--malam-2); border: 1px solid var(--garis); border-radius: 12px;
+    transition: border-color .2s, background .2s;
+  }
+  .dd-btn:hover, .dd-btn[aria-expanded="true"] { border-color: var(--emas); }
+  .dd-btn:focus-visible { outline: 3px solid var(--emas); outline-offset: 3px; }
+  .dd-n { color: var(--emas); }
+  .dd-btn svg { width: 14px; height: 14px; transition: transform .2s; }
+  .dd-btn[aria-expanded="true"] svg { transform: rotate(180deg); }
+  .dd-panel {
+    position: absolute; left: 0; top: calc(100% + 8px); z-index: 20;
+    width: min(360px, calc(100vw - 40px)); padding: 10px;
+    background: var(--malam-2); border: 1px solid var(--emas); border-radius: 14px;
+    box-shadow: 0 24px 50px -12px rgba(0, 0, 0, .7);
+  }
+  .dd-panel[hidden] { display: none; }
+  .dd-panel input {
+    width: 100%; padding: 11px 12px; margin-bottom: 8px; border-radius: 10px;
+    font: 500 16px "Figtree", system-ui, sans-serif; color: var(--putih);
+    background: var(--malam); border: 1px solid var(--garis);
+  }
+  .dd-panel input:focus { outline: 2px solid var(--emas); border-color: transparent; }
+  .dd-panel ul { list-style: none; margin: 0; padding: 0; max-height: min(55vh, 380px); overflow-y: auto; overscroll-behavior: contain; }
+  .dd-panel a {
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    min-height: 44px; padding: 10px 12px; border-radius: 10px;
+    color: var(--putih); text-decoration: none; font-weight: 500;
+  }
+  .dd-panel a:hover, .dd-panel a:focus-visible { background: var(--merah); outline: none; }
+  .dd-panel small { color: var(--emas); font-size: .8rem; white-space: nowrap; }
+  .dd-panel a:hover small, .dd-panel a:focus-visible small { color: var(--putih); }
+  .dd-panel .kosong { padding: 12px; color: var(--redup); }
+
   /* ===== Layar kecil / layar sentuh: kartu bisa digeser dengan jari ===== */
   @media (max-width: 720px), (hover: none) and (pointer: coarse) {
     :root { --lebar-kartu: min(78vw, 320px); --jarak: 16px; }
@@ -198,7 +236,7 @@
     .marquee { overflow-x: auto; }
     .track { animation: none; }
     .card[aria-hidden="true"] { display: none; }
-    .card, .main { transition: none; }
+    .card, .main, .dd-btn svg { transition: none; }
     h1 .kilau, h1 .garis-luar { animation: none; background-position: 50% 0; }
   }
 </style>
@@ -215,6 +253,16 @@
       <span class="hanya-desktop">Kumpulan permainan lomba rakyat dalam versi digital. Arahkan kursor ke kartu untuk menahannya, lalu klik untuk mulai bermain.</span>
       <span class="hanya-sentuh">Kumpulan permainan lomba rakyat dalam versi digital. Kartu bergeser otomatis. Sentuh atau geser untuk mengatur sendiri, lalu ketuk untuk mulai bermain.</span>
     </p>
+    <div class="dd" id="dd">
+      <button class="dd-btn" id="ddBtn" type="button" aria-expanded="false" aria-controls="ddPanel">
+        Daftar Game <span class="dd-n" id="ddN"></span>
+        <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="dd-panel" id="ddPanel" hidden>
+        <input type="search" id="ddCari" placeholder="Cari game…" aria-label="Cari game" autocomplete="off">
+        <ul id="ddList"></ul>
+      </div>
+    </div>
   </div>
   <div class="jumlah"><b id="jumlah">0</b><span>tantangan menunggu</span></div>
 </section>
@@ -235,12 +283,13 @@
     - Kecepatan geser (desktop): ubah DETIK_PER_KARTU (makin besar = makin pelan).
     - Di HP/layar sentuh, kartu juga bergeser otomatis dengan kecepatan yang sama;
       sentuh atau geser untuk menahannya, dan ia lanjut sendiri sekitar 2 detik setelah dilepas.
+    - Dropdown "Daftar Game" otomatis mengikuti daftar ini.
   */
   const DETIK_PER_KARTU = 6;
 
   const games = [
     { judul: "Quis ExamDigital", tag: "Kuis", url: "https://hediyuliadispd87-creator.github.io/cerdas_cermatfirebased/", cover: "quis-examdigital.jpeg" },
-    { judul: "TURBO LAP",                  tag: "balapan",        url: "https://rahestadev2.github.io/TURBO_LAP/",              cover: "turbo_lap.png" },
+    { judul: "TURBO LAP",                  tag: "balapan",        url: "https://castpod04-code.github.io/TURBO-LAP2/",              cover: "turbo_lap.png" },
     { judul: "Operasi Garuda", tag: "Aksi",       url: "https://castp6980-eng.github.io/game-shooter/",                  cover: "operasi-garuda.jpeg" },
     { judul: "Balap Kelereng", tag: "Balapan",    url: "https://jurnalistiknerizi-cpu.github.io/Balap-estafetkelereng/", cover: "balap-kelereng.jpeg" },
     { judul: "Si Ulat Buku",   tag: "Petualangan",url: "https://rahesta2610-sys.github.io/Kutubuku2/",                   cover: "si-ulat-buku.jpeg" },
@@ -363,6 +412,47 @@
       requestAnimationFrame(loop);
     }
     requestAnimationFrame(loop);
+  })();
+</script>
+
+<script>
+  /* Dropdown daftar game: urut abjad, bisa dicari berdasarkan judul atau jenis */
+  (function () {
+    const dd = document.getElementById("dd"), btn = document.getElementById("ddBtn"),
+          panel = document.getElementById("ddPanel"), cari = document.getElementById("ddCari"),
+          list = document.getElementById("ddList");
+    document.getElementById("ddN").textContent = "(" + games.length + ")";
+    const urut = [...games].sort((a, b) => a.judul.localeCompare(b.judul, "id"));
+
+    function isi(q) {
+      list.textContent = "";
+      const k = q.trim().toLowerCase();
+      const hasil = urut.filter(g => (g.judul + " " + (g.tag || "")).toLowerCase().includes(k));
+      if (!hasil.length) {
+        const li = document.createElement("li");
+        li.className = "kosong"; li.textContent = "Game tidak ditemukan";
+        list.append(li); return;
+      }
+      hasil.forEach(g => {
+        const li = document.createElement("li"), a = document.createElement("a"),
+              s = document.createElement("span"), t = document.createElement("small");
+        a.href = g.url; a.target = "_blank"; a.rel = "noopener";
+        s.textContent = g.judul; t.textContent = g.tag || "";
+        a.append(s, t); li.append(a); list.append(li);
+      });
+    }
+    function buka(ya) {
+      panel.hidden = !ya;
+      btn.setAttribute("aria-expanded", String(ya));
+      if (ya) { cari.value = ""; isi(""); if (matchMedia("(hover: hover)").matches) cari.focus(); }
+    }
+    btn.addEventListener("click", () => buka(panel.hidden));
+    cari.addEventListener("input", () => isi(cari.value));
+    document.addEventListener("click", e => { if (!dd.contains(e.target)) buka(false); });
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape" && !panel.hidden) { buka(false); btn.focus(); }
+    });
+    isi("");
   })();
 </script>
 
